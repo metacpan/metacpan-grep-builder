@@ -21,7 +21,8 @@ jobs:
 
       - name: Install dependencies
         run: |
-          sudo apt-get update -qq
+          # A broken third-party mirror on the runner must not fail the job; Ubuntu indexes still update.
+          sudo apt-get update -qq || true
           sudo apt-get install -y -qq cpanminus
           sudo cpanm --notest --quiet CPAN::DistnameInfo CPAN::Meta::YAML Perl::Critic
 
