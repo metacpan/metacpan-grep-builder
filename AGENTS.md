@@ -80,4 +80,6 @@ untrusted input.
 
 ## Status
 
-The scripts date from 2017 and have no test suite and no CI yet.
+The scripts date from 2017 and have no test suite yet. CI (`.github/workflows/ci.yml`) compiles
+every script (`perl -c`), runs `perlcritic --severity 5 --theme core`, checks the PR title
+(Conventional Commits, lowercase subject) and scans for secrets.
